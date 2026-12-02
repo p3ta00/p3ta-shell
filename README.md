@@ -11,6 +11,7 @@ Two-stage Kali/Debian terminal workstation bootstrap. The installer installs eve
 - NvChad/Neovim configuration and locked plugins
 - Yazi/Zoxide-style modern navigation stack, plus eza, bat, fd, fzf, ripgrep, btop, Zellij, and tmux
 - Kali-safe TTY handling for Herdr/Sliver and the same arrows/Home/End/Ctrl key behavior
+- Plugin-free `.tmux.conf` and `.tmux/` payload matching the Herdr/Starship palette
 
 ## Install
 
@@ -33,6 +34,22 @@ Preview actions without modifying the machine:
 ```bash
 ./install.sh --dry-run
 ```
+
+## Dotfiles only (restricted work machines)
+
+If Zsh, tmux, and Herdr already exist and policy allows only dotfile changes,
+transfer or clone this repository ahead of time and run:
+
+```bash
+./apply-dotfiles.sh --dry-run
+./apply-dotfiles.sh
+```
+
+This script makes no network calls, installs no software, uses no `sudo`, and
+does not run `chsh`. It backs up and applies only `.zshrc`, `.zprofile`, `.tmux.conf`,
+`.tmux/`, and the checked-in Zsh, Starship, and Herdr configuration. Type
+`nxc` (or any other command prefix), then use Up/Down to cycle only matching
+history entries.
 
 ## Enable the configuration
 

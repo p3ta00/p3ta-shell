@@ -130,10 +130,11 @@ autoload -U up-line-or-beginning-search down-line-or-beginning-search
 zle -N up-line-or-beginning-search
 zle -N down-line-or-beginning-search
 
-# Use Zsh's native history widgets. The substring-search plugin could leave the
-# arrows inert after shared-history imports in long-lived Herdr panes.
-_hist_up=up-line-or-history
-_hist_down=down-line-or-history
+# Use Zsh's native prefix-history widgets. After typing "nxc", Up/Down only
+# walk entries beginning with "nxc". These remain stable with SHARE_HISTORY in
+# long-lived Herdr/tmux panes and need no extra plugin.
+_hist_up=up-line-or-beginning-search
+_hist_down=down-line-or-beginning-search
 
 bindkey '^P'  $_hist_up
 bindkey '^N'  $_hist_down

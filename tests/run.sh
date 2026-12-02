@@ -27,6 +27,8 @@ HOME="$sandbox/home" P3TA_SHELL_PAYLOAD="$sandbox/payload" "$CLI" enable --no-ch
 for item in \
   .zshrc \
   .zprofile \
+  .tmux.conf \
+  .tmux \
   .config/starship.toml \
   .config/zsh \
   .config/herdr \
@@ -45,3 +47,15 @@ pass 'enable backs up existing configuration'
 status_output="$(HOME="$sandbox/home" P3TA_SHELL_PAYLOAD="$sandbox/payload" "$CLI" status)"
 grep -q 'enabled' <<<"$status_output" || fail 'status did not report enabled'
 pass 'status reports enabled configuration'
+
+# The work-machine path must remain genuinely offline and preserve prefix
+# history navigation without relying on the substring-search plugin.
+grep -q '_hist_up=up-line-or-beginning-search' "$REPO_DIR/dotfiles/.config/zsh/shell.zsh" || fail 'Up must use prefix-history search'
+grep -q '_hist_down=down-line-or-beginning-search' "$REPO_DIR/dotfiles/.config/zsh/shell.zsh" || fail 'Down must use prefix-history search'
+grep -q '^set -g prefix C-a' "$REPO_DIR/dotfiles/.tmux.conf" || fail 'tmux prefix must match Herdr Ctrl+A'
+grep -q '^bind N split-window -h' "$REPO_DIR/dotfiles/.tmux.conf" || fail 'tmux vertical split must match Herdr Prefix+N'
+grep -q '^bind M split-window -v' "$REPO_DIR/dotfiles/.tmux.conf" || fail 'tmux horizontal split must match Herdr Prefix+M'
+if grep -Eq 'apt-get|apt |dnf |yum |pacman |pip |cargo |npm |curl|wget|git clone|sudo|chsh' "$REPO_DIR/apply-dotfiles.sh"; then
+  fail 'dotfile applier must not install, download, elevate, clone, or change shell'
+fi
+pass 'dotfile applier has no network/package/elevation operations and prefix history is enabled'
