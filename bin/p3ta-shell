@@ -36,8 +36,6 @@ run() {
 managed_items=(
   .zshrc
   .zprofile
-  .tmux.conf
-  .tmux
   .config/starship.toml
   .config/zsh
   .config/herdr
